@@ -1,0 +1,139 @@
+{
+  "rules": [
+    {
+      "id": "STAT_001",
+      "name": "P-value capitalization",
+      "description": "P values should be capitalized with a space (P value) per AMA style",
+      "pattern": "p[- ]?value",
+      "replacement": "P value",
+      "severity": "error",
+      "discipline": "statistics"
+    },
+    {
+      "id": "STAT_002",
+      "name": "Significant without statistically",
+      "description": "Use 'statistically significant' not just 'significant' in statistical contexts",
+      "pattern": "\\b(significant)\\b(?!\\s+statistically)",
+      "replacement": "statistically significant",
+      "severity": "warning",
+      "discipline": "statistics"
+    },
+    {
+      "id": "STAT_003",
+      "name": "Trend toward significance",
+      "description": "Avoid 'trend toward significance' for non-significant P values",
+      "pattern": "trend\\s+(toward|towards)\\s+significance",
+      "replacement": "non-significant trend",
+      "severity": "error",
+      "discipline": "statistics"
+    },
+    {
+      "id": "STAT_004",
+      "name": "Confidence interval format",
+      "description": "CI should be formatted as 95% CI [lower, upper]",
+      "pattern": "(\\d+)%\\s*CI\\s*[\\[]?([\\d.]+)\\s*[,-]\\s*([\\d.]+)[\\]]?",
+      "replacement": "$1% CI [$2, $3]",
+      "severity": "warning",
+      "discipline": "statistics"
+    },
+    {
+      "id": "STAT_005",
+      "name": "Mean ± SD format",
+      "description": "Use mean (SD) not mean ± SD",
+      "pattern": "(\\d+\\.?\\d*)\\s*[±+/-]\\s*(\\d+\\.?\\d*)",
+      "replacement": "$1 ($2)",
+      "severity": "warning",
+      "discipline": "statistics"
+    },
+    {
+      "id": "STYLE_001",
+      "name": "In vitro/vivo italicization",
+      "description": "Latin terms in vitro and in vivo should be italicized",
+      "pattern": "\\b(in vitro|in vivo)\\b",
+      "replacement": "*$1*",
+      "severity": "warning",
+      "discipline": "biology"
+    },
+    {
+      "id": "STYLE_002",
+      "name": "Et al. formatting",
+      "description": "et al. should have period after al",
+      "pattern": "\\bet al\\b(?!\\.)",
+      "replacement": "et al.",
+      "severity": "error",
+      "discipline": "general"
+    },
+    {
+      "id": "STYLE_003",
+      "name": "I.e. and e.g. formatting",
+      "description": "i.e. and e.g. should have periods and be followed by comma",
+      "pattern": "\\b(i\\.e\\.|e\\.g\\.)\\b(?!\\s*,)",
+      "replacement": "$1,",
+      "severity": "warning",
+      "discipline": "general"
+    },
+    {
+      "id": "STYLE_004",
+      "name": "Respectively usage",
+      "description": "Respectively should only be used with parallel lists",
+      "pattern": "\\brespectively\\b",
+      "replacement": "respectively",
+      "severity": "info",
+      "discipline": "general"
+    },
+    {
+      "id": "FORMAT_001",
+      "name": "Gene symbol italicization",
+      "description": "Gene symbols should be italicized; protein symbols not",
+      "pattern": "\\b([A-Z][A-Z0-9]{1,5})\\b(?=\\s+(gene|allele|mutation|knockout|transgene))",
+      "replacement": "*$1*",
+      "severity": "warning",
+      "discipline": "genetics"
+    },
+    {
+      "id": "FORMAT_002",
+      "name": "Species name formatting",
+      "description": "Genus species should be italicized; genus capitalized, species lowercase",
+      "pattern": "\\b([A-Z][a-z]+)\\s+([a-z]+)\\b",
+      "replacement": "*$1 $2*",
+      "severity": "info",
+      "discipline": "biology"
+    },
+    {
+      "id": "STAT_006",
+      "name": "Sample size reporting",
+      "description": "Report sample size (n) for each group",
+      "pattern": "\\b(n\\s*=\\s*\\d+)\\b",
+      "replacement": "n = $1",
+      "severity": "info",
+      "discipline": "statistics"
+    },
+    {
+      "id": "STAT_007",
+      "name": "Statistical test specification",
+      "description": "Specify the exact statistical test used",
+      "pattern": "\\b(t[- ]?test|ANOVA|chi[- ]?square|Mann[- ]?Whitney|Kruskal[- ]?Wallis)\\b",
+      "replacement": "$1",
+      "severity": "info",
+      "discipline": "statistics"
+    },
+    {
+      "id": "STYLE_005",
+      "name": "Fold change format",
+      "description": "Report fold change as X-fold increase/decrease",
+      "pattern": "(\\d+\\.?\\d*)\\s*[xX]\\s*fold",
+      "replacement": "$1-fold",
+      "severity": "warning",
+      "discipline": "molecular biology"
+    },
+    {
+      "id": "STYLE_006",
+      "name": "Downregulated/upregulated spelling",
+      "description": "Use single-word form: downregulated, upregulated",
+      "pattern": "\\b(down|up)[- ]regulated\\b",
+      "replacement": "$1regulated",
+      "severity": "warning",
+      "discipline": "molecular biology"
+    }
+  ]
+}

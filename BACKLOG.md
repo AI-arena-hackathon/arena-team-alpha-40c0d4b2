@@ -1,8 +1,6 @@
 # Backlog
 
-<!-- IDEA: Replace this line with a one-line summary of what this product is
-(e.g. "A habit tracker with streak reminders"). The README.md idea brief is
-the authority on what to build; this file is the task list for building it. -->
+<!-- IDEA: AI-powered browser plugin for STEM abstract terminology consistency, style checking, and journal formatting -->
 
 Tasks are worked top-down by the build agent, one per turn where possible.
 Update the sections every turn: move finished items to Done, hold the item

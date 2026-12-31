@@ -1,0 +1,172 @@
+{
+  "entries": [
+    {
+      "term": "significant",
+      "definition": "Statistically significant (p < 0.05)",
+      "discipline": "statistics",
+      "preferredForm": "statistically significant",
+      "alternatives": ["significant", "statistically significant"],
+      "context": "Use 'statistically significant' when referring to p-values; avoid 'significant' alone in statistical contexts"
+    },
+    {
+      "term": "correlation",
+      "definition": "Statistical relationship between two variables",
+      "discipline": "statistics",
+      "preferredForm": "correlation",
+      "alternatives": ["correlation", "association"],
+      "context": "Specify correlation coefficient (r, ρ) and p-value"
+    },
+    {
+      "term": "p-value",
+      "definition": "Probability of obtaining results at least as extreme as observed",
+      "discipline": "statistics",
+      "preferredForm": "P value",
+      "alternatives": ["p-value", "P value", "p value"],
+      "context": "Use 'P value' (capital P, space) per AMA style; report exact values when possible"
+    },
+    {
+      "term": "confidence interval",
+      "definition": "Range of values likely to contain the true parameter",
+      "discipline": "statistics",
+      "preferredForm": "95% CI",
+      "alternatives": ["confidence interval", "CI", "95% CI"],
+      "context": "Always specify confidence level (typically 95%)"
+    },
+    {
+      "term": "standard deviation",
+      "definition": "Measure of data dispersion",
+      "discipline": "statistics",
+      "preferredForm": "SD",
+      "alternatives": ["standard deviation", "SD", "std dev"],
+      "context": "Use SD (not ±) after mean: mean (SD)"
+    },
+    {
+      "term": "standard error",
+      "definition": "Standard deviation of sampling distribution",
+      "discipline": "statistics",
+      "preferredForm": "SE",
+      "alternatives": ["standard error", "SE", "std error"],
+      "context": "Distinguish from SD; SE = SD/√n"
+    },
+    {
+      "term": "in vitro",
+      "definition": "Performed in a controlled environment outside a living organism",
+      "discipline": "biology",
+      "preferredForm": "in vitro",
+      "alternatives": ["in vitro", "In vitro"],
+      "context": "Italicize; lowercase unless sentence start"
+    },
+    {
+      "term": "in vivo",
+      "definition": "Performed in a living organism",
+      "discipline": "biology",
+      "preferredForm": "in vivo",
+      "alternatives": ["in vivo", "In vivo"],
+      "context": "Italicize; lowercase unless sentence start"
+    },
+    {
+      "term": "wild type",
+      "definition": "Typical form of an organism/strain/gene as occurs in nature",
+      "discipline": "genetics",
+      "preferredForm": "wild type",
+      "alternatives": ["wild type", "wild-type", "WT"],
+      "context": "Noun: 'wild type'; adjective: 'wild-type'"
+    },
+    {
+      "term": "knockout",
+      "definition": "Genetic modification making a gene non-functional",
+      "discipline": "genetics",
+      "preferredForm": "knockout",
+      "alternatives": ["knockout", "knock-out", "KO"],
+      "context": "Noun/verb: 'knockout'; adjective: 'knockout' or 'KO'"
+    },
+    {
+      "term": "statistically significant",
+      "definition": "Result unlikely due to chance (typically p < 0.05)",
+      "discipline": "general",
+      "preferredForm": "statistically significant",
+      "alternatives": ["statistically significant", "significant"],
+      "context": "Always qualify with 'statistically'; report exact P value"
+    },
+    {
+      "term": "trend",
+      "definition": "Pattern in data; avoid using for non-significant P values",
+      "discipline": "statistics",
+      "preferredForm": "trend",
+      "alternatives": ["trend", "tendency"],
+      "context": "Do not use 'trend toward significance' for P > 0.05"
+    },
+    {
+      "term": "parametric",
+      "definition": "Statistical test assuming specific distribution",
+      "discipline": "statistics",
+      "preferredForm": "parametric",
+      "alternatives": ["parametric"],
+      "context": "Specify which parametric test (t-test, ANOVA, etc.)"
+    },
+    {
+      "term": "nonparametric",
+      "definition": "Statistical test not assuming specific distribution",
+      "discipline": "statistics",
+      "preferredForm": "nonparametric",
+      "alternatives": ["nonparametric", "non-parametric"],
+      "context": "Specify which test (Mann-Whitney, Kruskal-Wallis, etc.)"
+    },
+    {
+      "term": "fold change",
+      "definition": "Ratio of expression levels between conditions",
+      "discipline": "molecular biology",
+      "preferredForm": "fold change",
+      "alternatives": ["fold change", "fold-change", "FC"],
+      "context": "Report as 'X-fold increase/decrease'; specify log2 scale if used"
+    },
+    {
+      "term": "downregulated",
+      "definition": "Decreased gene/protein expression",
+      "discipline": "molecular biology",
+      "preferredForm": "downregulated",
+      "alternatives": ["downregulated", "down-regulated", "decreased"],
+      "context": "Use 'downregulated' (single word) per current conventions"
+    },
+    {
+      "term": "upregulated",
+      "definition": "Increased gene/protein expression",
+      "discipline": "molecular biology",
+      "preferredForm": "upregulated",
+      "alternatives": ["upregulated", "up-regulated", "increased"],
+      "context": "Use 'upregulated' (single word) per current conventions"
+    },
+    {
+      "term": "et al.",
+      "definition": "And others (for citations with 3+ authors)",
+      "discipline": "general",
+      "preferredForm": "et al.",
+      "alternatives": ["et al.", "et al", "and colleagues"],
+      "context": "Include period after 'al'; use for 3+ authors per most styles"
+    },
+    {
+      "term": "i.e.",
+      "definition": "That is (clarification)",
+      "discipline": "general",
+      "preferredForm": "i.e.",
+      "alternatives": ["i.e.", "i.e.", "that is"],
+      "context": "Follow with comma; use for clarification, not examples"
+    },
+    {
+      "term": "e.g.",
+      "definition": "For example",
+      "discipline": "general",
+      "preferredForm": "e.g.",
+      "alternatives": ["e.g.", "e.g.", "for example"],
+      "context": "Follow with comma; use for examples, not exhaustive lists"
+    },
+    {
+      "term": "respectively",
+      "definition": "In the order given",
+      "discipline": "general",
+      "preferredForm": "respectively",
+      "alternatives": ["respectively", "in that order"],
+      "context": "Use only when mapping two parallel lists; place at end of clause"
+    }
+  ]
+}

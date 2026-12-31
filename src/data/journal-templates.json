@@ -1,0 +1,116 @@
+{
+  "templates": [
+    {
+      "id": "nature",
+      "name": "Nature",
+      "discipline": "general",
+      "formattingRules": [
+        { "field": "abstractStructure", "rule": "structured", "value": ["Background", "Methods", "Results", "Conclusions"] },
+        { "field": "maxWords", "rule": "limit", "value": 300 },
+        { "field": "citationStyle", "rule": "format", "value": "Nature" },
+        { "field": "pValueFormat", "rule": "format", "value": "P < 0.001 or exact value" },
+        { "field": "units", "rule": "format", "value": "SI units" },
+        { "field": "geneSymbols", "rule": "format", "value": "italicized" }
+      ],
+      "citationStyle": "Nature",
+      "abstractStructure": ["Background", "Methods", "Results", "Conclusions"],
+      "maxWords": 300
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "discipline": "general",
+      "formattingRules": [
+        { "field": "abstractStructure", "rule": "structured", "value": ["Background", "Methods", "Results", "Conclusions"] },
+        { "field": "maxWords", "rule": "limit", "value": 250 },
+        { "field": "citationStyle", "rule": "format", "value": "Science" },
+        { "field": "pValueFormat", "rule": "format", "value": "P < 0.001 or exact value" },
+        { "field": "units", "rule": "format", "value": "SI units" },
+        { "field": "geneSymbols", "rule": "format", "value": "italicized" }
+      ],
+      "citationStyle": "Science",
+      "abstractStructure": ["Background", "Methods", "Results", "Conclusions"],
+      "maxWords": 250
+    },
+    {
+      "id": "nejm",
+      "name": "New England Journal of Medicine",
+      "discipline": "medicine",
+      "formattingRules": [
+        { "field": "abstractStructure", "rule": "structured", "value": ["Background", "Methods", "Results", "Conclusions"] },
+        { "field": "maxWords", "rule": "limit", "value": 250 },
+        { "field": "citationStyle", "rule": "format", "value": "Vancouver" },
+        { "field": "pValueFormat", "rule": "format", "value": "P value (two-sided)" },
+        { "field": "units", "rule": "format", "value": "SI units" },
+        { "field": "statisticalTests", "rule": "required", "value": true }
+      ],
+      "citationStyle": "Vancouver",
+      "abstractStructure": ["Background", "Methods", "Results", "Conclusions"],
+      "maxWords": 250
+    },
+    {
+      "id": "lancet",
+      "name": "The Lancet",
+      "discipline": "medicine",
+      "formattingRules": [
+        { "field": "abstractStructure", "rule": "structured", "value": ["Background", "Methods", "Findings", "Interpretation"] },
+        { "field": "maxWords", "rule": "limit", "value": 300 },
+        { "field": "citationStyle", "rule": "format", "value": "Vancouver" },
+        { "field": "pValueFormat", "rule": "format", "value": "P value" },
+        { "field": "units", "rule": "format", "value": "SI units" },
+        { "field": "confidenceIntervals", "rule": "required", "value": true }
+      ],
+      "citationStyle": "Vancouver",
+      "abstractStructure": ["Background", "Methods", "Findings", "Interpretation"],
+      "maxWords": 300
+    },
+    {
+      "id": "cell",
+      "name": "Cell",
+      "discipline": "biology",
+      "formattingRules": [
+        { "field": "abstractStructure", "rule": "unstructured", "value": ["Single paragraph"] },
+        { "field": "maxWords", "rule": "limit", "value": 150 },
+        { "field": "citationStyle", "rule": "format", "value": "Cell" },
+        { "field": "pValueFormat", "rule": "format", "value": "P < 0.05 or exact" },
+        { "field": "geneSymbols", "rule": "format", "value": "italicized" },
+        { "field": "speciesNames", "rule": "format", "value": "italicized" }
+      ],
+      "citationStyle": "Cell",
+      "abstractStructure": ["Single paragraph"],
+      "maxWords": 150
+    },
+    {
+      "id": "plos_one",
+      "name": "PLOS ONE",
+      "discipline": "general",
+      "formattingRules": [
+        { "field": "abstractStructure", "rule": "structured", "value": ["Background", "Methods", "Results", "Conclusions"] },
+        { "field": "maxWords", "rule": "limit", "value": 300 },
+        { "field": "citationStyle", "rule": "format", "value": "Vancouver" },
+        { "field": "pValueFormat", "rule": "format", "value": "Exact P values" },
+        { "field": "units", "rule": "format", "value": "SI units" },
+        { "field": "confidenceIntervals", "rule": "recommended", "value": true }
+      ],
+      "citationStyle": "Vancouver",
+      "abstractStructure": ["Background", "Methods", "Results", "Conclusions"],
+      "maxWords": 300
+    },
+    {
+      "id": "ieee",
+      "name": "IEEE Transactions",
+      "discipline": "engineering",
+      "formattingRules": [
+        { "field": "abstractStructure", "rule": "unstructured", "value": ["Single paragraph"] },
+        { "field": "maxWords", "rule": "limit", "value": 250 },
+        { "field": "citationStyle", "rule": "format", "value": "IEEE" },
+        { "field": "pValueFormat", "rule": "format", "value": "P < 0.05 or exact" },
+        { "field": "units", "rule": "format", "value": "SI units" },
+        { "field": "acronyms", "rule": "define", "value": "first use" }
+      ],
+      "citationStyle": "IEEE",
+      "abstractStructure": ["Single paragraph"],
+      "maxWords": 250
+    }
+  ]
+}
