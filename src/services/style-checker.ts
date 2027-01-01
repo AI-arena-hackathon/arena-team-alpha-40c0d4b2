@@ -2,6 +2,16 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { StyleRule, Issue } from '../types';
 
+interface RawStyleRule {
+  id: string;
+  name: string;
+  description: string;
+  pattern: string;
+  replacement: string;
+  severity: 'error' | 'warning' | 'info';
+  discipline?: string;
+}
+
 export class StyleCheckerService {
   private rules: StyleRule[] = [];
 
@@ -13,7 +23,7 @@ export class StyleCheckerService {
   private loadRules(filePath: string): void {
     try {
       const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-      this.rules = data.rules.map((rule: any) => ({
+      this.rules = data.rules.map((rule: RawStyleRule) => ({
         ...rule,
         pattern: new RegExp(rule.pattern, 'gi')
       }));

@@ -67,17 +67,18 @@ export class JournalFormatterService {
     return { formattedText, complianceReport };
   }
 
-  private checkRule(text: string, rule: FormattingRule, template: JournalTemplate): { passed: boolean; message: string; severity: 'error' | 'warning' } {
+  private checkRule(text: string, rule: FormattingRule, _template: JournalTemplate): { passed: boolean; message: string; severity: 'error' | 'warning' } {
     switch (rule.field) {
-      case 'maxWords':
+      case 'maxWords': {
         const wordCount = this.countWords(text);
         const maxWords = rule.value as number;
         if (wordCount > maxWords) {
           return { passed: false, message: `Abstract exceeds ${maxWords} words (${wordCount} words)`, severity: 'error' };
         }
         return { passed: true, message: `Word count OK (${wordCount}/${maxWords})`, severity: 'error' };
+      }
 
-      case 'abstractStructure':
+      case 'abstractStructure': {
         if (rule.rule === 'structured') {
           const requiredSections = Array.isArray(rule.value) ? rule.value : [];
           const hasStructure = requiredSections.every(section =>
@@ -89,31 +90,35 @@ export class JournalFormatterService {
           return { passed: true, message: 'Structured abstract format detected', severity: 'error' };
         }
         return { passed: true, message: 'Unstructured abstract format', severity: 'error' };
+      }
 
-      case 'pValueFormat':
+      case 'pValueFormat': {
         const pValuePattern = /P\s*[<>=]\s*0\.\d+|P\s*=\s*0\.\d+/gi;
         const hasPValues = pValuePattern.test(text);
         if (!hasPValues && /p\s*[<>=]\s*0\.\d+/gi.test(text)) {
           return { passed: false, message: 'P values should be capitalized (P value)', severity: 'warning' };
         }
         return { passed: true, message: 'P value formatting OK', severity: 'warning' };
+      }
 
       case 'units':
         return { passed: true, message: 'SI units assumed', severity: 'warning' };
 
-      case 'statisticalTests':
+      case 'statisticalTests': {
         const hasStatsTest = /t[- ]?test|ANOVA|chi[- ]?square|Mann[- ]?Whitney|Kruskal[- ]?Wallis|regression|correlation/gi.test(text);
         if ((rule.value as boolean) && !hasStatsTest) {
           return { passed: false, message: 'Statistical test should be specified', severity: 'warning' };
         }
         return { passed: true, message: 'Statistical test specified', severity: 'warning' };
+      }
 
-      case 'confidenceIntervals':
-        const hasCI = /\d+%\s*CI\s*[\[\(]?[\d.]+\s*[,-]\s*[\d.]+[\]\)]?/gi.test(text);
+      case 'confidenceIntervals': {
+        const hasCI = /\d+%\s*CI\s*[([]?[\d.]+\s*[,-]\s*[\d.]+[\])]?/gi.test(text);
         if ((rule.value as boolean) && !hasCI) {
           return { passed: false, message: 'Confidence intervals recommended', severity: 'warning' };
         }
         return { passed: true, message: 'Confidence intervals present', severity: 'warning' };
+      }
 
       default:
         return { passed: true, message: `Rule ${rule.field} checked`, severity: 'warning' };
