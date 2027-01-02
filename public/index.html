@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Assisted Academic Translation Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>AI-Assisted Academic Translation Studio</h1>
+    <p class="subtitle">Real-time terminology, style, and journal compliance checking for STEM abstracts</p>
+  </header>
+
+  <main>
+    <section class="input-section">
+      <div class="input-controls">
+        <label for="discipline">Discipline:</label>
+        <select id="discipline">
+          <option value="">Auto-detect</option>
+          <option value="statistics">Statistics</option>
+          <option value="biology">Biology</option>
+          <option value="genetics">Genetics</option>
+          <option value="molecular biology">Molecular Biology</option>
+          <option value="medicine">Medicine</option>
+          <option value="engineering">Engineering</option>
+          <option value="general">General</option>
+        </select>
+        <button id="check-btn" class="primary-btn">Check Abstract</button>
+      </div>
+      <textarea id="input-text" placeholder="Paste your STEM abstract here..."></textarea>
+      <div class="word-count">Words: <span id="word-count">0</span></div>
+    </section>
+
+    <section class="results-section" id="results-section" style="display: none;">
+      <div class="results-header">
+        <h2>Check Results</h2>
+        <div class="compliance-score">
+          Compliance Score: <span id="compliance-score">--</span>/100
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="issues">Issues (<span id="issue-count">0</span>)</button>
+        <button class="tab-btn" data-tab="suggestions">Suggestions (<span id="suggestion-count">0</span>)</button>
+        <button class="tab-btn" data-tab="export">Export</button>
+      </div>
+
+      <div class="tab-content">
+        <div id="issues-tab" class="tab-pane active">
+          <div id="issues-list"></div>
+        </div>
+        <div id="suggestions-tab" class="tab-pane">
+          <div id="suggestions-list"></div>
+        </div>
+        <div id="export-tab" class="tab-pane">
+          <div class="export-controls">
+            <label for="journal-select">Target Journal:</label>
+            <select id="journal-select"></select>
+            <button id="export-btn" class="primary-btn">Export to Journal Format</button>
+          </div>
+          <div class="export-preview">
+            <h3>Formatted Text</h3>
+            <pre id="export-text"></pre>
+            <h3>Compliance Report</h3>
+            <pre id="compliance-report"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="corrected-section" id="corrected-section" style="display: none;">
+      <h2>Corrected Text</h2>
+      <textarea id="corrected-text" readonly></textarea>
+      <div class="corrected-actions">
+        <button id="copy-btn" class="secondary-btn">Copy to Clipboard</button>
+        <button id="human-review-btn" class="secondary-btn">Request Human Review</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>AI-Assisted Academic Translation Studio &mdash; Team Alpha</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
