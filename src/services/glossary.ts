@@ -2,8 +2,12 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { GlossaryEntry } from '../types';
 
+interface CompiledGlossaryEntry extends GlossaryEntry {
+  regex: RegExp;
+}
+
 export class GlossaryService {
-  private entries: Map<string, GlossaryEntry> = new Map();
+  private entries: Map<string, CompiledGlossaryEntry> = new Map();
   private disciplineIndex: Map<string, Set<string>> = new Map();
 
   constructor(glossaryPath?: string) {
@@ -16,7 +20,11 @@ export class GlossaryService {
       const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
       data.entries.forEach((entry: GlossaryEntry) => {
         const key = entry.term.toLowerCase();
-        this.entries.set(key, entry);
+        const compiledEntry: CompiledGlossaryEntry = {
+          ...entry,
+          regex: new RegExp(`\\b${this.escapeRegExp(entry.term)}\\b`, 'gi')
+        };
+        this.entries.set(key, compiledEntry);
 
         if (!this.disciplineIndex.has(entry.discipline)) {
           this.disciplineIndex.set(entry.discipline, new Set());
@@ -48,7 +56,10 @@ export class GlossaryService {
     const entriesToCheck = discipline ? this.getEntriesByDiscipline(discipline) : Array.from(this.entries.values());
 
     for (const entry of entriesToCheck) {
-      const regex = new RegExp(`\\b${this.escapeRegExp(entry.term)}\\b`, 'gi');
+      const compiledEntry = this.entries.get(entry.term.toLowerCase());
+      if (!compiledEntry) continue;
+
+      const regex = compiledEntry.regex;
       let match;
       while ((match = regex.exec(text)) !== null) {
         if (entry.preferredForm.toLowerCase() !== entry.term.toLowerCase()) {
@@ -60,6 +71,7 @@ export class GlossaryService {
         }
         if (!regex.global) break;
       }
+      regex.lastIndex = 0;
     }
 
     return results.sort((a, b) => a.location.start - b.location.start);

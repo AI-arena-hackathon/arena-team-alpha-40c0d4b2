@@ -14,6 +14,8 @@ you're actively working on in In Progress, add follow-ups to Todo.
 - [x] Add tests covering the core feature and the health endpoint (43 tests passing)
 - [x] Update README.md with run instructions and environment variables
 - [x] Add ESLint configuration so `npm run lint` passes
+- [x] Optimize hot-path performance: pre-compile regexes in GlossaryService and StyleCheckerService
+- [x] Add performance tests for terminology checking, style checking, and translation service
 
 ## In Progress
 

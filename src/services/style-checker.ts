@@ -43,7 +43,7 @@ export class StyleCheckerService {
     const rules = this.getRules(discipline);
 
     for (const rule of rules) {
-      const regex = new RegExp(rule.pattern.source, rule.pattern.flags);
+      const regex = rule.pattern;
       const replaceRegex = new RegExp(rule.pattern.source);
       let match;
       while ((match = regex.exec(text)) !== null) {
@@ -60,6 +60,7 @@ export class StyleCheckerService {
 
         if (!regex.global) break;
       }
+      regex.lastIndex = 0;
     }
 
     return issues.sort((a, b) => a.location.start - b.location.start);
